@@ -3,6 +3,7 @@ import java.util.Scanner;
 public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
+        StepTracker stepTracker = new StepTracker(scanner);
 
         while (true) {
             printMenu();
@@ -10,10 +11,13 @@ public class Main {
 
             if (command == 1) {
                 System.out.println("\nВыполняется команда 1 - Ввод количества шагов за день");
+                stepTracker.addNewNumberStepsPerDay();
             } else if (command == 2) {
                 System.out.println("\nВыполняется команда 2 - Изменение цели по шагам в день");
+                stepTracker.changeStepGoal();
             } else if (command == 3) {
                 System.out.println("\nВыполняется команда 3 - Печать статистики за месяц");
+                stepTracker.printStatistic();
             } else if (command == 0) {
                 System.out.println("\nВыход из приложения. До свидания!");
                 scanner.close();
